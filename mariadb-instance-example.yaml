@@ -1,0 +1,37 @@
+apiVersion: mariadb.mmontes.io/v1alpha1
+kind: MariaDB
+metadata:
+  name: mariadb-instance
+  namespace: default  # Change to your namespace
+spec:
+  # Database configuration
+  database: myapp
+  username: myuser
+  passwordSecretKeyRef:
+    name: mariadb-secret
+    key: password
+  
+  # Reference the ConfigMap with max_user_connections setting
+  myCnfConfigMapKeyRef:
+    name: mariadb-config
+    key: my.cnf
+  
+  # Storage configuration
+  volumeClaimTemplate:
+    accessModes:
+      - ReadWriteOnce
+    resources:
+      requests:
+        storage: 10Gi
+  
+  # Replica configuration (if using)
+  # replicas: 1
+  
+  # Resource limits
+  resources:
+    requests:
+      memory: "512Mi"
+      cpu: "500m"
+    limits:
+      memory: "1Gi"
+      cpu: "1000m"

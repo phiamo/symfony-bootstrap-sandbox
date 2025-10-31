@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mariadb-config
+  namespace: default  # Change to your namespace
+data:
+  my.cnf: |
+    [mysqld]
+    # Increase max user connections from default 20
+    max_user_connections = 100
+    
+    # Also set max_connections (should be >= sum of all max_user_connections)
+    max_connections = 200
+    
+    # Optional: Additional performance tuning
+    # thread_cache_size = 50
+    # table_open_cache = 2000
